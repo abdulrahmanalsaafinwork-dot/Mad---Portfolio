@@ -1129,6 +1129,64 @@
         break-inside: avoid
       }
     }
+
+    #sms-gallery,
+    #arduino-gallery {
+      width: min(95%, 1100px);
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    #sms-gallery::backdrop,
+    #arduino-gallery::backdrop {
+      background: rgba(0, 0, 0, .8);
+    }
+
+    .gallery-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 24px;
+      position: sticky;
+      top: -24px;
+      background: var(--bg);
+      padding: 10px 0;
+      z-index: 2;
+    }
+
+    .gallery-header h3 {
+      font-size: 28px;
+    }
+
+    .gallery-images {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .gallery-images img {
+      width: 100%;
+      height: auto;
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      cursor: zoom-in;
+    }
+
+    @media (max-width: 600px) {
+      .gallery-images {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-header h3 {
+        font-size: 21px;
+      }
+    }
   </style>
 </head>
 
@@ -1270,11 +1328,13 @@
           <button class="chip" data-f="all" aria-pressed="true">All</button>
           <button class="chip" data-f="web" aria-pressed="false">Web</button>
           <button class="chip" data-f="data" aria-pressed="false">Data</button>
+          <button class="chip" data-f="hardware" aria-pressed="false">Hardware</button>
+
         </div>
         <div class="projects">
           <article class="project" data-cat="web">
             <div>
-              <div class="shot"><img src="images/sneakdup.jpg" alt="Screenshot of the SneakdUp website" loading="lazy"
+              <div class="shot"><img src="images/thumb0.jpeg" alt="Screenshot of the SneakdUp website" loading="lazy"
                   onerror="this.parentNode.remove()"></div>
               <h3>SneakdUp</h3>
               <ul class="tags">
@@ -1300,7 +1360,7 @@
           </article>
           <article class="project" data-cat="web data">
             <div>
-              <div class="shot"><img src="images/school-management.jpg" alt="Screenshot of the School Management System"
+              <div class="shot"><img src="images/thumb1.jpeg" alt="Screenshot of the School Management System"
                   loading="lazy" onerror="this.parentNode.remove()">
               </div>
               <h3>School Management System</h3>
@@ -1315,8 +1375,61 @@
             <div>
               <p>A web-based school management system with modules for admins, registrar office, teachers, and
                 students—covering classes, sections, subjects, grades, scores, messages, and news.</p>
-                <a class="btn main" href="https://github.com/abdulrahmanalsaafinwork-dot/School-Management-System"
-                  target="_blank" rel="noopener">GitHub</a>
+
+
+              <div class="btns">
+
+                <div class="btns">
+                  <button class="btn main" type="button" onclick="openSMSGallery()">
+                    View Site
+                  </button>
+
+                  <a class="btn main" href="https://github.com/abdulrahmanalsaafinwork-dot/School-Management-System"
+                    target="_blank" rel="noopener">GitHub</a>
+                </div>
+              </div>
+          </article>
+          <article class="project" data-cat="hardware">
+            <div>
+              <div class="shot">
+                <img src="images/thumb2.jpg" alt="Arduino Bottle Recycling Vending Machine" loading="lazy">
+              </div>
+
+              <h3>Arduino Bottle Recycling Vending Machine</h3>
+
+              <ul class="tags">
+                <li>Arduino</li>
+                <li>Embedded Systems</li>
+                <li>Ultrasonic Sensor</li>
+                <li>Load Cell</li>
+                <li>HX711</li>
+                <li>Servo Motors</li>
+                <li>I2C LCD</li>
+                <li>C++</li>
+              </ul>
+            </div>
+
+            <div>
+              <p>
+                An Arduino-powered bottle recycling vending machine designed to
+                encourage proper plastic bottle disposal by providing rewards
+                to users. The system uses an HC-SR04 ultrasonic sensor to detect
+                bottles and an HX711 load cell module to monitor the collected
+                bottles.
+              </p>
+
+              <p>
+                An LCD displays the system status, while indicator LEDs show
+                when the machine is collecting bottles or ready for a reward.
+                Once five bottles have been collected, users can press the
+                reward button to activate the servo motor mechanism and receive
+                their reward.
+              </p>
+
+              <div class="btns">
+                <button class="btn main" type="button" onclick="openArduinoGallery()">
+                  View Project Photos
+                </button>
               </div>
             </div>
           </article>
@@ -1744,7 +1857,52 @@
       try { matchMedia("(prefers-color-scheme:dark)").addEventListener("change", repaint) } catch (e) { }
       fit(); start();
     })();
+    function openSMSGallery() {
+      document.getElementById("sms-gallery").showModal();
+    }
+
+    function closeSMSGallery() {
+      document.getElementById("sms-gallery").close();
+    }
+    function openArduinoGallery() {
+      document.getElementById("arduino-gallery").showModal();
+    }
+
+    function closeArduinoGallery() {
+      document.getElementById("arduino-gallery").close();
+    }
   </script>
+  <dialog id="sms-gallery">
+    <div class="gallery-header">
+      <h3>School Management System</h3>
+      <button class="btn main" type="button" onclick="closeSMSGallery()">Close</button>
+    </div>
+
+    <div class="gallery-images">
+      <img src="images/sms1.jpg" alt="SMS Screenshot 1">
+      <img src="images/sms2.jpg" alt="SMS Screenshot 2">
+      <img src="images/sms3.jpg" alt="SMS Screenshot 3">
+      <img src="images/sms4.jpg" alt="SMS Screenshot 4">
+      <img src="images/sms5.jpg" alt="SMS Screenshot 5">
+      <img src="images/sms6.jpg" alt="SMS Screenshot 6">
+    </div>
+  </dialog>
+
+  <dialog id="arduino-gallery">
+    <div class="gallery-header">
+      <h3>Arduino Bottle Recycling Vending Machine</h3>
+      <button class="btn main" type="button" onclick="closeArduinoGallery()">Close</button>
+    </div>
+
+    <div class="gallery-images">
+      <img src="images/ard0.jpg" alt="Arduino project photo 1">
+      <img src="images/ard1.jpg" alt="Arduino project photo 2">
+      <img src="images/ard2.jpg" alt="Arduino project photo 3">
+      <img src="images/ard3.jpg" alt="Arduino project photo 4">
+      <img src="images/ard4.jpg" alt="Arduino project photo 5">
+      <img src="images/ard5.jpg" alt="Arduino project photo 6">
+    </div>
+  </dialog>
 </body>
 
 </html>
